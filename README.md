@@ -13,6 +13,8 @@
 
 ---
 
+> ⚠️ **Aviso:** esta extensão é fornecida **"como está"**, sem garantia. O uso é por sua conta e risco. Leia o [Aviso de responsabilidade](#aviso-de-responsabilidade) antes de usar.
+
 ## Sobre
 
 O **ADVPL Guia Básico** é a versão enxuta do *ADVPL Guia*, criado por **José Luiz de Sá Neto** enquanto estudava ADVPL. A ideia é ter no VS Code só o essencial:
@@ -161,6 +163,21 @@ Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um po
 ## Autor
 
 **José Luiz de Sá Neto**: criou e mantém o ADVPL Guia e esta versão básica.
+
+## Aviso de responsabilidade
+
+Esta extensão é um projeto pessoal, gratuito e sem fins comerciais. Ao instalar ou usar o **ADVPL Guia Básico**, você concorda que:
+
+1. **O software é fornecido "como está"** (*as is*), sem garantia de qualquer tipo, expressa ou implícita, inclusive de funcionamento, de ausência de erros ou de adequação a uma finalidade específica.
+2. **O uso é por sua conta e risco.** Você é o único responsável pelos fontes em que usar a extensão e pelo que fizer com eles.
+3. **O autor não se responsabiliza** por erros, falhas, perda de dados, fontes alterados ou danificados, problemas de compilação, paradas de sistema, prejuízos financeiros ou quaisquer outros danos, diretos ou indiretos, decorrentes do uso ou da impossibilidade de uso da extensão.
+4. **Mantenha cópia dos seus fontes.** Use controle de versão (por exemplo, Git) ou faça backup antes de usar qualquer ferramenta que altere arquivos.
+5. **Revise as alterações** antes de salvar, compilar ou levar qualquer fonte para produção. A indentação pode ser desfeita com `Ctrl+Z` (Mac: `Cmd+Z`) antes de salvar.
+6. **Não há suporte garantido.** Correções e novas versões são feitas quando e se o autor puder.
+
+Esta extensão **não é oficial** e **não tem vínculo** com a TOTVS S.A. As informações do TDN pertencem à TOTVS e são abertas no site oficial dela.
+
+Este aviso resume e complementa a cláusula *No Liability* da [licença](LICENSE.md). Em caso de divergência, vale o texto da licença, aplicado até onde a lei permitir.
 
 ## Licença
 
