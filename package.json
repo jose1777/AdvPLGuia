@@ -1,8 +1,8 @@
 {
   "name": "advpl-guia-basico",
-  "displayName": "ADVPL Guia Básico (Beta 1)",
-  "description": "Beta 1 — versão básica do ADVPL Guia: indentar o fonte, pesquisar uma função no TDN e o snippet PRW com o arquivo básico.",
-  "version": "0.1.0",
+  "displayName": "ADVPL Guia Básico",
+  "description": "Indentar o fonte, arrumar maiúsculas, pesquisar função no TDN (com autocomplete e no clique direito) e 91 snippets de ADVPL (PRW, If, For, RecLock, BeginSQL...).",
+  "version": "1.0.0",
   "publisher": "jose1777",
   "license": "SEE LICENSE IN LICENSE.md",
   "icon": "media/icone.png",
@@ -71,17 +71,44 @@
         "icon": "$(list-tree)"
       },
       {
+        "command": "advplGuiaBasico.maiusculas",
+        "title": "Arrumar maiúsculas",
+        "category": "ADVPL Guia Básico",
+        "icon": "$(case-sensitive)"
+      },
+      {
         "command": "advplGuiaBasico.buscarTDN",
         "title": "Pesquisar função no TDN",
         "category": "ADVPL Guia Básico",
         "icon": "$(search)"
+      },
+      {
+        "command": "advplGuiaBasico.buscarTDNSelecao",
+        "title": "Pesquisar no TDN",
+        "category": "ADVPL Guia Básico",
+        "icon": "$(search)"
       }
     ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "advplGuiaBasico.buscarTDNSelecao",
+          "when": "(editorLangId == advpl || editorLangId == tlpp)",
+          "group": "navigation@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "advplGuiaBasico.buscarTDNSelecao",
+          "when": "(editorLangId == advpl || editorLangId == tlpp)"
+        }
+      ]
+    },
     "viewsContainers": {
       "activitybar": [
         {
           "id": "advplGuiaBasico",
-          "title": "ADVPL Guia Básico (Beta 1)",
+          "title": "ADVPL Guia Básico",
           "icon": "media/barra.svg"
         }
       ]

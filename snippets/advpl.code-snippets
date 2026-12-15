@@ -21,5 +21,1206 @@
 			"",
 			"Return"
 		]
+	},
+	"User Function": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"ufunc",
+			"userfunction"
+		],
+		"description": "User Function com cabeçalho Protheus.doc. Chamada de qualquer lugar como U_NOME(). Nome: até 8 caracteres úteis.",
+		"body": [
+			"/*/{Protheus.doc} ${1:NomeFun}",
+			"${2:Descricao da funcao}",
+			"@type User Function",
+			"@author ${3:Autor}",
+			"@since ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
+			"@version ${4:1.0}",
+			"@return Nil",
+			"/*/",
+			"User Function ${1:NomeFun}()",
+			"\tLocal ${5:cVar} := ${6:\"\"}",
+			"",
+			"\t$0",
+			"",
+			"Return"
+		]
+	},
+	"Static Function": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"sfunc",
+			"staticfunction"
+		],
+		"description": "Static Function (visível só neste fonte) com parâmetro, Default e retorno.",
+		"body": [
+			"/*/{Protheus.doc} ${1:NomeFun}",
+			"${2:Descricao da funcao}",
+			"@type Static Function",
+			"@author ${10:Autor}",
+			"@since ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
+			"@version ${11:1.0}",
+			"@param ${3:cPar}, ${4:caractere}, ${5:descricao do parametro}",
+			"@return ${6:xRet}, ${7:descricao do retorno}",
+			"/*/",
+			"Static Function ${1:NomeFun}(${3:cPar})",
+			"\tLocal ${6:xRet} := ${8:\"\"}",
+			"",
+			"\tDefault ${3:cPar} := ${9:\"\"}",
+			"",
+			"\t$0",
+			"",
+			"Return ${6:xRet}"
+		]
+	},
+	"Default": {
+		"scope": "advpl,tlpp",
+		"prefix": "default",
+		"description": "Valor padrão para parâmetro não informado (chega como Nil).",
+		"body": [
+			"Default ${1:nPar} := ${2:0}"
+		]
+	},
+	"If": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"if",
+			"se"
+		],
+		"description": "If simples.",
+		"body": [
+			"If ${1:condicao}",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"If / Else": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"ifelse",
+			"else",
+			"senao"
+		],
+		"description": "If com Else.",
+		"body": [
+			"If ${1:condicao}",
+			"\t${2}",
+			"Else",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"If / ElseIf / Else": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"ifelseif",
+			"elseif"
+		],
+		"description": "Várias condições em sequência.",
+		"body": [
+			"If ${1:condicao1}",
+			"\t${2}",
+			"ElseIf ${3:condicao2}",
+			"\t${4}",
+			"Else",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"Do Case": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"docase",
+			"case",
+			"switch",
+			"selectcase"
+		],
+		"description": "Do Case: executa o primeiro Case verdadeiro; Otherwise = nenhum.",
+		"body": [
+			"Do Case",
+			"\tCase ${1:condicao1}",
+			"\t\t${2}",
+			"\tCase ${3:condicao2}",
+			"\t\t${4}",
+			"\tOtherwise",
+			"\t\t$0",
+			"EndCase"
+		]
+	},
+	"IIf": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"iif",
+			"ternario"
+		],
+		"description": "IIf(condição, valor se verdadeiro, valor se falso).",
+		"body": [
+			"IIf(${1:condicao}, ${2:\"Sim\"}, ${3:\"Nao\"})"
+		]
+	},
+	"For": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"for",
+			"para"
+		],
+		"description": "For com contador. O fim é INCLUSIVO (1 To 10 vai até 10). Declare o contador como Local.",
+		"body": [
+			"For ${1:nI} := ${2:1} To ${3:10}",
+			"\t$0",
+			"Next"
+		]
+	},
+	"For com Step": {
+		"scope": "advpl,tlpp",
+		"prefix": "forstep",
+		"description": "For com passo. Use Step -1 para contagem regressiva.",
+		"body": [
+			"For ${1:nI} := ${2:10} To ${3:1} Step ${4:-1}",
+			"\t$0",
+			"Next"
+		]
+	},
+	"For em array": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"forarr",
+			"forarray"
+		],
+		"description": "Percorre um array do 1 até Len(). Arrays começam em 1.",
+		"body": [
+			"For ${1:nI} := 1 To Len(${2:aDados})",
+			"\t${3:ConOut(cValToChar(${2:aDados}[${1:nI}]))}$0",
+			"Next"
+		]
+	},
+	"While": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"while",
+			"enquanto"
+		],
+		"description": "While ... EndDo. Garanta que a condição vire falsa (loop infinito).",
+		"body": [
+			"While ${1:condicao}",
+			"\t$0",
+			"EndDo"
+		]
+	},
+	"aScan com condição": {
+		"scope": "advpl,tlpp",
+		"prefix": "ascan",
+		"description": "Posição do primeiro item que atende à condição (0 se não achar).",
+		"body": [
+			"${1:nPos} := aScan(${2:aDados}, {|x| x[${3:1}] == ${4:cValor}})"
+		]
+	},
+	"aSort": {
+		"scope": "advpl,tlpp",
+		"prefix": "asort",
+		"description": "Ordena array de arrays pela coluna informada. Troque < por > para ordem decrescente.",
+		"body": [
+			"aSort(${1:aDados},,, {|x, y| x[${2:1}] ${3|<,>|} y[${2:1}]})"
+		]
+	},
+	"aAdd linha": {
+		"scope": "advpl,tlpp",
+		"prefix": "aadd",
+		"description": "Adiciona uma linha (array) ao fim de um array de arrays.",
+		"body": [
+			"aAdd(${1:aDados}, {${2:cCod}, ${3:cNome}})"
+		]
+	},
+	"FWAlert (Info/Warning/Error/Success)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fwalert",
+			"fwalertinfo"
+		],
+		"description": "FWAlertXxx(cMensagem, cTitulo): janela de mensagem do framework.",
+		"body": [
+			"FWAlert${1|Info,Warning,Error,Success|}(\"${2:Mensagem}\", \"${3:Titulo}\")"
+		]
+	},
+	"FWAlertYesNo": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fwyesno",
+			"fwalertyesno"
+		],
+		"description": "Pergunta Sim/Não. Retorna .T. (Sim) ou .F. (Não).",
+		"body": [
+			"If FWAlertYesNo(\"${1:Confirma?}\", \"${2:Titulo}\")",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"MsgInfo / MsgAlert / MsgStop": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"msg",
+			"msginfo"
+		],
+		"description": "MsgXxx(cMensagem, cTitulo): Info = informação, Alert = alerta, Stop = erro.",
+		"body": [
+			"Msg${1|Info,Alert,Stop|}(\"${2:Mensagem}\", \"${3:Titulo}\")"
+		]
+	},
+	"MsgYesNo": {
+		"scope": "advpl,tlpp",
+		"prefix": "msgyesno",
+		"description": "Pergunta Sim/Não. Retorna .T. (Sim) ou .F. (Não).",
+		"body": [
+			"If MsgYesNo(\"${1:Confirma?}\", \"${2:Titulo}\")",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"FWInputBox": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fwinput",
+			"fwinputbox"
+		],
+		"description": "Pede 1 valor ao usuário. Retorna SEMPRE texto (use Val() / CtoD() para converter).",
+		"body": [
+			"${1:cResp} := FWInputBox(\"${2:Digite o valor}\")"
+		]
+	},
+	"ParamBox (tela com vários campos)": {
+		"scope": "advpl,tlpp",
+		"prefix": "parambox",
+		"description": "Tela com vários campos. Cada linha: {1, Rótulo, ValorInicial, Picture, Valid, F3, When, Tamanho, Obrigatório}. O tipo do valor inicial define o tipo do campo. Retorna .T. se clicou OK; respostas em aRet.",
+		"body": [
+			"Local aPergs := {}",
+			"Local aRet   := {}",
+			"",
+			"aAdd(aPergs, {1, \"${1:Nome}\",  Space(${2:40}), \"\",               \"\", \"\", \"\", ${3:100}, .T.})",
+			"aAdd(aPergs, {1, \"${4:Valor}\", 0,              \"@E 999,999.99\", \"\", \"\", \"\", 60,  .F.})",
+			"aAdd(aPergs, {1, \"${5:Data}\",  CtoD(\"\"),       \"\",               \"\", \"\", \"\", 50,  .F.})",
+			"",
+			"If ParamBox(aPergs, \"${6:Titulo da tela}\", @aRet)",
+			"\t// aRet[1], aRet[2], aRet[3] ja vem com o tipo certo",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"ConOut": {
+		"scope": "advpl,tlpp",
+		"prefix": "conout",
+		"description": "Escreve no console/log do AppServer.",
+		"body": [
+			"ConOut(\"${1:Texto}: \" + cValToChar(${2:xValor}))"
+		]
+	},
+	"ConOut com VarInfo": {
+		"scope": "advpl,tlpp",
+		"prefix": "varinfo",
+		"description": "Mostra no console o conteúdo de um array ou objeto.",
+		"body": [
+			"ConOut(VarInfo(\"${1:aDados}\", ${1:aDados}))"
+		]
+	},
+	"Transform (máscara)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"transform",
+			"picture"
+		],
+		"description": "Formata valor com máscara: @E = padrão brasileiro, @R = insere caracteres só na exibição, @! = maiúsculas.",
+		"body": [
+			"Transform(${1:nValor}, \"${2|@E 999\\,999.99,@R 999.999.999-99,@R 99.999.999/9999-99,@R 99999-999,@!|}\")"
+		]
+	},
+	"Buscar registro (DbSeek)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"dbseek",
+			"msseek",
+			"seek"
+		],
+		"description": "Abre a tabela, escolhe o índice e busca pela chave (filial + campos do índice).",
+		"body": [
+			"DbSelectArea(\"${1:SA1}\")",
+			"DbSetOrder(${2:1})",
+			"If MsSeek(xFilial(\"${1:SA1}\") + ${3:cChave})",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"Percorrer tabela": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"whileeof",
+			"percorrer"
+		],
+		"description": "Loop do primeiro ao último registro. Não esqueça o DbSkip().",
+		"body": [
+			"DbSelectArea(\"${1:SA1}\")",
+			"DbSetOrder(${2:1})",
+			"DbGoTop()",
+			"While !Eof()",
+			"\t${3:ConOut(${1:SA1}->${4:A1_NOME})}$0",
+			"\tDbSkip()",
+			"EndDo"
+		]
+	},
+	"Posicione": {
+		"scope": "advpl,tlpp",
+		"prefix": "posicione",
+		"description": "Posicione(cAlias, nOrdem, cChave, cCampo): busca e devolve o valor de um campo (\"\" se não achar).",
+		"body": [
+			"${1:cNome} := Posicione(\"${2:SA1}\", ${3:1}, xFilial(\"${2:SA1}\") + ${4:cChave}, \"${5:A1_NOME}\")"
+		]
+	},
+	"RecLock - incluir": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"reclockinc",
+			"incluir"
+		],
+		"description": "Inclui registro: RecLock com .T. + campos + MsUnlock.",
+		"body": [
+			"RecLock(\"${1:SA1}\", .T.)",
+			"\t${1:SA1}->${2:A1_FILIAL} := xFilial(\"${1:SA1}\")",
+			"\t${1:SA1}->${3:A1_COD}    := ${4:cCod}",
+			"\t$0",
+			"MsUnlock()"
+		]
+	},
+	"RecLock - alterar": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"reclockalt",
+			"alterar"
+		],
+		"description": "Altera o registro posicionado: RecLock com .F. + campos + MsUnlock.",
+		"body": [
+			"RecLock(\"${1:SA1}\", .F.)",
+			"\t${1:SA1}->${2:A1_NOME} := ${3:cNome}",
+			"\t$0",
+			"MsUnlock()"
+		]
+	},
+	"RecLock - excluir": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"reclockdel",
+			"excluir"
+		],
+		"description": "Exclui (logicamente) o registro posicionado.",
+		"body": [
+			"RecLock(\"${1:SA1}\", .F.)",
+			"\tDbDelete()",
+			"MsUnlock()"
+		]
+	},
+	"GetArea / RestArea": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"getarea",
+			"restarea"
+		],
+		"description": "Salva e restaura tabela, índice e registro posicionados (use em PEs e rotinas que mexem em outra tabela).",
+		"body": [
+			"Local aArea := GetArea()",
+			"",
+			"$0",
+			"",
+			"RestArea(aArea)"
+		]
+	},
+	"BeginSQL": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"beginsql",
+			"sql"
+		],
+		"description": "Consulta SQL embutida: %Table% = nome físico, %xFilial% = filial, %Exp% = variável ADVPL, %NotDel% = ignora excluídos. Sempre feche o alias.",
+		"body": [
+			"Local cAlias := GetNextAlias()",
+			"",
+			"BeginSQL Alias cAlias",
+			"\tSELECT ${2:A1_COD, A1_NOME}",
+			"\tFROM %Table:${1:SA1}% ${1:SA1}",
+			"\tWHERE ${1:SA1}.${3:A1_FILIAL} = %xFilial:${1:SA1}%",
+			"\t  AND ${1:SA1}.%NotDel%",
+			"EndSQL",
+			"",
+			"While !(cAlias)->(Eof())",
+			"\t$0",
+			"\t(cAlias)->(DbSkip())",
+			"EndDo",
+			"(cAlias)->(DbCloseArea())"
+		]
+	},
+	"Transação": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"transaction",
+			"begintransaction",
+			"commit",
+			"rollback"
+		],
+		"description": "Tudo ou nada. DisarmTransaction() desfaz. Não abra telas dentro da transação.",
+		"body": [
+			"Begin Transaction",
+			"\t$0",
+			"\tIf ${1:lErro}",
+			"\t\tDisarmTransaction()",
+			"\tEndIf",
+			"End Transaction"
+		]
+	},
+	"SuperGetMV": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"supergetmv",
+			"getmv",
+			"parametro"
+		],
+		"description": "SuperGetMV(cParametro, lHelp, xPadrao): lê parâmetro MV_ (SX6); devolve o padrão se não existir.",
+		"body": [
+			"${1:xValor} := SuperGetMV(\"${2:MV_XPARAM}\", .F., ${3:\"\"})"
+		]
+	},
+	"Pergunte": {
+		"scope": "advpl,tlpp",
+		"prefix": "pergunte",
+		"description": "Abre o grupo de perguntas (SX1). Respostas em MV_PAR01, MV_PAR02...",
+		"body": [
+			"If Pergunte(\"${1:XGRUPO}\", .T.)",
+			"\t${2:dDe}  := MV_PAR01",
+			"\t${3:dAte} := MV_PAR02",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"RpcSetEnv (rodar sem login)": {
+		"scope": "advpl,tlpp",
+		"prefix": "rpcsetenv",
+		"description": "Abre o ambiente manualmente (job/teste sem login): empresa e filial.",
+		"body": [
+			"RpcSetEnv(\"${1:99}\", \"${2:01}\")",
+			"\t$0",
+			"RpcClearEnv()"
+		]
+	},
+	"Tratamento de erro (ErrorBlock)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"errorblock",
+			"trycatch",
+			"sequence"
+		],
+		"description": "Captura erro de execução sem derrubar o programa. Declare as Local no topo da função.",
+		"body": [
+			"Local oErro  := Nil",
+			"Local bAntes := ErrorBlock({|e| oErro := e, Break(e)})",
+			"",
+			"Begin Sequence",
+			"\t$0",
+			"Recover",
+			"\tMsgStop(\"Erro: \" + oErro:Description, \"${1:Erro}\")",
+			"End Sequence",
+			"",
+			"ErrorBlock(bAntes)"
+		]
+	},
+	"Try / Catch (TLPP)": {
+		"scope": "advpl,tlpp",
+		"prefix": "trytlpp",
+		"description": "Só em fonte .tlpp: Try/Catch é o jeito TLPP de tratar erro (a regra BG1200 da TOTVS pede Try/Catch no lugar de ErrorBlock). Declare as Local no topo da função.",
+		"body": [
+			"Local oErro as object",
+			"",
+			"Try",
+			"\t$0",
+			"Catch oErro",
+			"\tFWLogMsg(\"ERROR\", , \"${1:MEUMODULO}\", \"${2:MinhaFunc}\", , , oErro:Description)",
+			"EndTry"
+		]
+	},
+	"Processa + régua": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"processa",
+			"regua"
+		],
+		"description": "Barra de progresso: Processa chama a função; dentro dela ProcRegua(total) e IncProc() a cada item.",
+		"body": [
+			"Processa({|| ${1:Executa}()}, \"${2:Aguarde}\", \"${3:Processando...}\", .F.)",
+			"Return",
+			"",
+			"Static Function ${1:Executa}()",
+			"\tDbSelectArea(\"${4:SA1}\")",
+			"\tProcRegua(RecCount())",
+			"\tDbGoTop()",
+			"\tWhile !Eof()",
+			"\t\tIncProc(\"${5:Processando registro} \" + cValToChar(RecNo()))",
+			"\t\t$0",
+			"\t\tDbSkip()",
+			"\tEndDo",
+			"Return"
+		]
+	},
+	"FWMsgRun": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fwmsgrun",
+			"aguarde"
+		],
+		"description": "Mensagem de espera enquanto executa a ação.",
+		"body": [
+			"FWMsgRun(, {|oSay| ${1:Executa}()}, \"${2:Aguarde}\", \"${3:Processando...}\")"
+		]
+	},
+	"Gravar arquivo texto": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fcreate",
+			"arquivo"
+		],
+		"description": "Cria e grava arquivo texto (precisa de #Include \"FILEIO.ch\"). Caminho relativo ao Protheus_Data.",
+		"body": [
+			"Local nHandle := fCreate(\"${1:\\\\system\\\\arquivo.txt}\")",
+			"",
+			"If nHandle == -1",
+			"\tConOut(\"Erro ao criar arquivo: \" + cValToChar(FError()))",
+			"Else",
+			"\tfWrite(nHandle, ${2:\"Linha 1\"} + CRLF)",
+			"\t$0",
+			"\tfClose(nHandle)",
+			"EndIf"
+		]
+	},
+	"AxCadastro": {
+		"scope": "advpl,tlpp",
+		"prefix": "axcadastro",
+		"description": "Cadastro completo (incluir/alterar/excluir/visualizar) usando o dicionário.",
+		"body": [
+			"AxCadastro(\"${1:ZZL}\", \"${2:Cadastro de ...}\")"
+		]
+	},
+	"MBrowse completo": {
+		"scope": "advpl,tlpp",
+		"prefix": "mbrowse",
+		"description": "Browse com aRotina (Private!), cores e legenda.",
+		"body": [
+			"User Function ${1:CadZZL}()",
+			"\tLocal aCores := {}",
+			"\tPrivate cCadastro := \"${2:Cadastro de ...}\"",
+			"\tPrivate aRotina   := {}",
+			"",
+			"\taAdd(aRotina, {\"Pesquisar\",  \"AxPesqui\", 0, 1})",
+			"\taAdd(aRotina, {\"Visualizar\", \"AxVisual\", 0, 2})",
+			"\taAdd(aRotina, {\"Incluir\",    \"AxInclui\", 0, 3})",
+			"\taAdd(aRotina, {\"Alterar\",    \"AxAltera\", 0, 4})",
+			"\taAdd(aRotina, {\"Excluir\",    \"AxDeleta\", 0, 5})",
+			"\taAdd(aRotina, {\"Legenda\",    \"U_${1:CadZZL}L\", 0, 6})",
+			"",
+			"\taAdd(aCores, {\"${4:condicao}\", \"BR_VERDE\"})",
+			"\taAdd(aCores, {\".T.\",          \"BR_VERMELHO\"})",
+			"",
+			"\tDbSelectArea(\"${3:ZZL}\")",
+			"\tDbSetOrder(1)",
+			"\tmBrowse(6, 1, 22, 75, \"${3:ZZL}\", , , , , , aCores)",
+			"Return",
+			"",
+			"User Function ${1:CadZZL}L()",
+			"\tLocal aLeg := {}",
+			"\taAdd(aLeg, {\"BR_VERDE\",    \"${5:Ativo}\"})",
+			"\taAdd(aLeg, {\"BR_VERMELHO\", \"${6:Demais}\"})",
+			"\tBrwLegenda(cCadastro, \"Legenda\", aLeg)",
+			"Return"
+		]
+	},
+	"Ponto de Entrada": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"pe",
+			"pontodeentrada"
+		],
+		"description": "User Function com o nome do PE (veja no TDN). Parâmetros chegam em PARAMIXB.",
+		"body": [
+			"/*/{Protheus.doc} ${1:A010TOK}",
+			"Ponto de entrada: ${2:descricao}",
+			"@type User Function",
+			"@author ${3:Autor}",
+			"@since ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
+			"@version ${4:1.0}",
+			"@return lRet, ${5:.T. continua / .F. bloqueia}",
+			"/*/",
+			"User Function ${1:A010TOK}()",
+			"\tLocal lRet  := .T.",
+			"\tLocal aArea := GetArea()",
+			"",
+			"\t$0",
+			"",
+			"\tRestArea(aArea)",
+			"Return lRet"
+		]
+	},
+	"Exit": {
+		"scope": "advpl,tlpp",
+		"prefix": "exit",
+		"description": "Sai do laço.",
+		"body": [
+			"Exit"
+		]
+	},
+	"Loop": {
+		"scope": "advpl,tlpp",
+		"prefix": "loop",
+		"description": "Vai para a próxima volta do laço.",
+		"body": [
+			"Loop"
+		]
+	},
+	"Do While (repetir pelo menos 1 vez)": {
+		"scope": "advpl,tlpp",
+		"prefix": "dowhile",
+		"description": "ADVPL não tem do...while: use While .T. e saia com Exit quando a condição falhar.",
+		"body": [
+			"While .T.",
+			"\t$0",
+			"\tIf !(${1:condicao})",
+			"\t\tExit",
+			"\tEndIf",
+			"EndDo"
+		]
+	},
+	"Return": {
+		"scope": "advpl,tlpp",
+		"prefix": "return",
+		"description": "Retorna da função. Return sozinho devolve Nil.",
+		"body": [
+			"Return ${1:xRet}"
+		]
+	},
+	"Local": {
+		"scope": "advpl,tlpp",
+		"prefix": "local",
+		"description": "Declara variável local. Prefixo do nome = tipo: c texto, n número, l lógico, d data, a array, o objeto, b bloco.",
+		"body": [
+			"Local ${1:cNome} := ${2|\"\",0,.F.,.T.,Date(),Nil|}"
+		]
+	},
+	"Private": {
+		"scope": "advpl,tlpp",
+		"prefix": "private",
+		"description": "Variável visível nesta função e nas que ela chama. Use só quando exigido (aRotina, cCadastro, lMsErroAuto).",
+		"body": [
+			"Private ${1:cVar} := ${2:\"\"}"
+		]
+	},
+	"#Include": {
+		"scope": "advpl,tlpp",
+		"prefix": "include",
+		"description": "Inclui um arquivo de definições. TOTVS.ch é o principal.",
+		"body": [
+			"#Include \"${1|TOTVS.ch,Protheus.ch,FWMVCDef.ch,TopConn.ch,TbiConn.ch,FileIO.ch|}\""
+		]
+	},
+	"Bloco de código": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"bloco",
+			"codeblock"
+		],
+		"description": "Função anônima. Executa com Eval(bBloco, params).",
+		"body": [
+			"{|${1:x}| ${2:x * 2}}"
+		]
+	},
+	"Eval": {
+		"scope": "advpl,tlpp",
+		"prefix": "eval",
+		"description": "Executa um bloco de código passando os parâmetros.",
+		"body": [
+			"Eval(${1:bBloco}, ${2:xParam})"
+		]
+	},
+	"Array": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"array",
+			"lista"
+		],
+		"description": "Array literal. Índices começam em 1.",
+		"body": [
+			"Local ${1:aLista} := {${2:\"A\", \"B\", \"C\"}}"
+		]
+	},
+	"JsonObject": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"json",
+			"jsonobject"
+		],
+		"description": "ADVPL não tem dicionário nativo: JsonObject guarda pares chave -> valor e converte para/de JSON.",
+		"body": [
+			"Local oJson := JsonObject():New()",
+			"",
+			"oJson[\"${1:chave}\"] := ${2:\"valor\"}",
+			"${3:cValor} := oJson[\"${1:chave}\"]",
+			"${4:cTexto} := oJson:ToJson()        // objeto -> texto JSON",
+			"// oJson:FromJson(cTexto)            // texto JSON -> objeto"
+		]
+	},
+	"Classe": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"class",
+			"classe"
+		],
+		"description": "Classe com atributo (Data), construtor e método. Self = o próprio objeto; ::atributo = Self:atributo.",
+		"body": [
+			"Class ${1:Pessoa}",
+			"\tData ${2:cNome}",
+			"",
+			"\tMethod New(${3:cNome}) Constructor",
+			"\tMethod ${4:Apresentar}()",
+			"EndClass",
+			"",
+			"Method New(${3:cNome}) Class ${1:Pessoa}",
+			"\t::${2:cNome} := ${3:cNome}",
+			"Return Self",
+			"",
+			"Method ${4:Apresentar}() Class ${1:Pessoa}",
+			"\tFWAlertInfo(\"Ola, \" + ::${2:cNome})",
+			"Return",
+			"",
+			"// Uso: oObj := ${1:Pessoa}():New(\"Ana\")  ->  oObj:${4:Apresentar}()"
+		]
+	},
+	"Contido em ($)": {
+		"scope": "advpl,tlpp",
+		"prefix": "contido",
+		"description": "Operador $ = \"está contido em\". Ex.: \"A\" $ \"ABC\" -> .T.",
+		"body": [
+			"${1:cTrecho} \\$ ${2:cTexto}"
+		]
+	},
+	"SubStr": {
+		"scope": "advpl,tlpp",
+		"prefix": "substr",
+		"description": "SubStr(cTexto, nInicio, nTamanho). O início é 1, não 0.",
+		"body": [
+			"SubStr(${1:cTexto}, ${2:1}, ${3:3})"
+		]
+	},
+	"Len": {
+		"scope": "advpl,tlpp",
+		"prefix": "len",
+		"description": "Tamanho de texto ou quantidade de itens do array.",
+		"body": [
+			"Len(${1:xValor})"
+		]
+	},
+	"AllTrim": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"trim",
+			"alltrim"
+		],
+		"description": "Tira espaços dos dois lados. Trim() = RTrim() (só à direita).",
+		"body": [
+			"AllTrim(${1:cTexto})"
+		]
+	},
+	"Upper / Lower": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"upper",
+			"lower"
+		],
+		"description": "Caixa alta / baixa.",
+		"body": [
+			"${1|Upper,Lower|}(${2:cTexto})"
+		]
+	},
+	"StrTran": {
+		"scope": "advpl,tlpp",
+		"prefix": "strtran",
+		"description": "StrTran(cTexto, cProcura, cTrocaPor): substitui todas as ocorrências.",
+		"body": [
+			"StrTran(${1:cTexto}, \"${2:de}\", \"${3:para}\")"
+		]
+	},
+	"At": {
+		"scope": "advpl,tlpp",
+		"prefix": "at",
+		"description": "Posição do trecho no texto (0 se não achar). RAt() procura do fim.",
+		"body": [
+			"At(\"${1:trecho}\", ${2:cTexto})"
+		]
+	},
+	"StrTokArr2": {
+		"scope": "advpl,tlpp",
+		"prefix": "strtokarr",
+		"description": "Quebra o texto num array pelo separador. O .T. mantém posições vazias (ex.: \"a;;b\").",
+		"body": [
+			"${1:aPartes} := StrTokArr2(${2:cTexto}, \"${3:;}\", .T.)"
+		]
+	},
+	"cValToChar": {
+		"scope": "advpl,tlpp",
+		"prefix": "cvaltochar",
+		"description": "Converte qualquer valor em texto (sem espaços extras). Use para concatenar número/data com texto.",
+		"body": [
+			"cValToChar(${1:xValor})"
+		]
+	},
+	"Val": {
+		"scope": "advpl,tlpp",
+		"prefix": "val",
+		"description": "Texto -> número. Texto inválido vira 0 (sem erro).",
+		"body": [
+			"Val(${1:cTexto})"
+		]
+	},
+	"StrZero / PadL": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"strzero",
+			"padl"
+		],
+		"description": "StrZero(n, tam) completa número com zeros; PadL/PadR completam texto.",
+		"body": [
+			"${1|StrZero(nNum\\, 6),PadL(cTexto\\, 10\\, \"0\"),PadR(cTexto\\, 10)|}"
+		]
+	},
+	"Empty": {
+		"scope": "advpl,tlpp",
+		"prefix": "empty",
+		"description": "Empty(x): .T. para \"\", 0, .F., data vazia, {} e Nil.",
+		"body": [
+			"Empty(${1:xValor})"
+		]
+	},
+	"ValType": {
+		"scope": "advpl,tlpp",
+		"prefix": "valtype",
+		"description": "Tipo da variável: C texto, N número, L lógico, D data, A array, O objeto, B bloco, U Nil.",
+		"body": [
+			"ValType(${1:xValor}) == \"${2|C,N,L,D,A,O,B,U|}\""
+		]
+	},
+	"Round": {
+		"scope": "advpl,tlpp",
+		"prefix": "round",
+		"description": "Arredonda (2.5 -> 3). NoRound() trunca.",
+		"body": [
+			"Round(${1:nValor}, ${2:2})"
+		]
+	},
+	"Data e hora atuais": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"date",
+			"dataatual"
+		],
+		"description": "Date() = data do servidor; dDataBase = data base do sistema (prefira em regras de negócio); Time() = \"HH:MM:SS\".",
+		"body": [
+			"${1|dDataBase,Date(),Time()|}"
+		]
+	},
+	"Data <-> texto": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"dtoc",
+			"ctod",
+			"dtos",
+			"stod"
+		],
+		"description": "DtoC/CtoD usam DD/MM/AAAA; DtoS/StoD usam AAAAMMDD (banco).",
+		"body": [
+			"${1|DtoC(dData),CtoD(\"01/01/2026\"),DtoS(dData),StoD(\"20260101\")|}"
+		]
+	},
+	"Sleep": {
+		"scope": "advpl,tlpp",
+		"prefix": "sleep",
+		"description": "Pausa em milissegundos.",
+		"body": [
+			"Sleep(${1:1000})"
+		]
+	},
+	"Ler arquivo texto linha a linha": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"ftfuse",
+			"lerarquivo"
+		],
+		"description": "Lê um arquivo texto linha a linha (FT_FUse). Ideal para importar CSV.",
+		"body": [
+			"If FT_FUse(\"${1:\\\\system\\\\arquivo.csv}\") == -1",
+			"\tMsgStop(\"Nao foi possivel abrir o arquivo.\", \"Erro\")",
+			"Else",
+			"\tFT_FGoTop()",
+			"\tWhile !FT_FEof()",
+			"\t\t${2:cLinha} := FT_FReadLn()",
+			"\t\t$0",
+			"\t\tFT_FSkip()",
+			"\tEndDo",
+			"\tFT_FUse()                        // fecha o arquivo",
+			"EndIf"
+		]
+	},
+	"File (arquivo existe)": {
+		"scope": "advpl,tlpp",
+		"prefix": "file",
+		"description": "File(cCaminho): .T. se o arquivo existe.",
+		"body": [
+			"File(\"${1:\\\\system\\\\arquivo.txt}\")"
+		]
+	},
+	"Tela MSDialog completa": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"dialog",
+			"msdialog",
+			"janela",
+			"tela"
+		],
+		"description": "Janela com rótulo (SAY), campo (MSGET) e botões. Coordenadas em pixels: linha, coluna.",
+		"body": [
+			"Local oDlg  := Nil",
+			"Local ${1:cNome} := Space(${2:40})",
+			"Local nOpc  := 0",
+			"",
+			"DEFINE MSDIALOG oDlg TITLE \"${3:Titulo}\" FROM 000, 000 TO 150, 400 PIXEL",
+			"",
+			"\t@ 012, 010 SAY \"${4:Nome:}\" SIZE 040, 010 OF oDlg PIXEL",
+			"\t@ 010, 050 MSGET ${1:cNome} SIZE 140, 010 OF oDlg PICTURE \"${5:@!}\" PIXEL",
+			"",
+			"\t@ 040, 100 BUTTON \"Confirmar\" SIZE 040, 012 OF oDlg ACTION (nOpc := 1, oDlg:End()) PIXEL",
+			"\t@ 040, 150 BUTTON \"Cancelar\"  SIZE 040, 012 OF oDlg ACTION oDlg:End() PIXEL",
+			"",
+			"ACTIVATE MSDIALOG oDlg CENTERED",
+			"",
+			"If nOpc == 1",
+			"\t$0",
+			"EndIf"
+		]
+	},
+	"SAY (rótulo)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"say",
+			"label"
+		],
+		"description": "Texto fixo na tela.",
+		"body": [
+			"@ ${1:010}, ${2:010} SAY \"${3:Texto}\" SIZE ${4:050}, 010 OF ${5:oDlg} PIXEL"
+		]
+	},
+	"MSGET (campo)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"msget",
+			"get"
+		],
+		"description": "Campo de digitação. VALID valida; F3 abre consulta padrão (SXB).",
+		"body": [
+			"@ ${1:010}, ${2:050} MSGET ${3:cVar} SIZE ${4:100}, 010 OF ${5:oDlg} PICTURE \"${6:@!}\" VALID ${7:.T.} F3 \"${8:SA1}\" PIXEL"
+		]
+	},
+	"BUTTON (botão)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"button",
+			"botao"
+		],
+		"description": "Botão com ação.",
+		"body": [
+			"@ ${1:040}, ${2:010} BUTTON \"${3:OK}\" SIZE 040, 012 OF ${4:oDlg} ACTION ${5:oDlg:End()} PIXEL"
+		]
+	},
+	"COMBOBOX (lista)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"combobox",
+			"combo"
+		],
+		"description": "Lista de opções. cVar recebe o texto escolhido.",
+		"body": [
+			"Local aItens := {\"${1:1=Ativo}\", \"${2:2=Inativo}\"}",
+			"@ ${3:010}, ${4:010} COMBOBOX ${5:oCombo} VAR ${6:cCombo} ITEMS aItens SIZE 080, 012 OF ${7:oDlg} PIXEL"
+		]
+	},
+	"CHECKBOX": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"checkbox",
+			"check"
+		],
+		"description": "Caixa de marcar ligada a uma variável lógica.",
+		"body": [
+			"@ ${1:010}, ${2:010} CHECKBOX ${3:oChk} VAR ${4:lMarcado} PROMPT \"${5:Ativo}\" SIZE 060, 010 OF ${6:oDlg} PIXEL"
+		]
+	},
+	"Cores (CLR_)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"cor",
+			"clr"
+		],
+		"description": "Constantes de cor do Protheus.ch.",
+		"body": [
+			"CLR_${1|BLACK,WHITE,RED,GREEN,BLUE,YELLOW,GRAY,HGRAY,CYAN,MAGENTA,BROWN,HRED,HGREEN,HBLUE|}"
+		]
+	},
+	"SetKey (atalho de teclado)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"setkey",
+			"atalho"
+		],
+		"description": "Associa uma tecla a uma função. SetKey(VK_F12, Nil) remove.",
+		"body": [
+			"SetKey(VK_F${1:12}, {|| ${2:U_Funcao}()})"
+		]
+	},
+	"Query com MPSysOpenQuery": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"query",
+			"mpsysopenquery",
+			"tcquery"
+		],
+		"description": "SQL montado em texto. RetSqlName = nome físico da tabela; ChangeQuery adapta ao banco.",
+		"body": [
+			"Local cQuery := \"\"",
+			"Local cAlias := GetNextAlias()",
+			"",
+			"cQuery := \"SELECT ${1:A1_COD, A1_NOME} \"",
+			"cQuery += \"FROM \" + RetSqlName(\"${2:SA1}\") + \" ${2:SA1} \"",
+			"cQuery += \"WHERE ${2:SA1}.D_E_L_E_T_ = ' ' \"",
+			"cQuery += \"AND ${3:A1_FILIAL} = '\" + xFilial(\"${2:SA1}\") + \"' \"",
+			"cQuery := ChangeQuery(cQuery)",
+			"MPSysOpenQuery(cQuery, cAlias)",
+			"",
+			"While !(cAlias)->(Eof())",
+			"\t$0",
+			"\t(cAlias)->(DbSkip())",
+			"EndDo",
+			"(cAlias)->(DbCloseArea())"
+		]
+	},
+	"GetSXENum (numeração automática)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"getsxenum",
+			"sequencial",
+			"numeracao"
+		],
+		"description": "Próximo número do campo. Confirme com ConfirmSX8() após gravar ou devolva com RollBackSX8().",
+		"body": [
+			"${1:cNum} := GetSXENum(\"${2:ZZL}\", \"${3:ZZL_COD}\")",
+			"$0",
+			"ConfirmSX8()"
+		]
+	},
+	"ExistCpo / ExistChav (validação)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"existcpo",
+			"existchav",
+			"validar"
+		],
+		"description": "ExistCpo: a chave PRECISA existir na tabela. ExistChav: NÃO pode existir (evita duplicado). Usados no X3_VALID.",
+		"body": [
+			"${1|ExistCpo,ExistChav|}(\"${2:SA1}\", ${3:M->A1_COD})"
+		]
+	},
+	"TamSX3 / CriaVar": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"tamsx3",
+			"criavar",
+			"tamanho"
+		],
+		"description": "TamSX3(cCampo)[1] = tamanho do campo no dicionário; CriaVar(cCampo, .F.) = variável vazia do tamanho/tipo do campo.",
+		"body": [
+			"${1|TamSX3(\"A1_NOME\")[1],CriaVar(\"A1_NOME\"\\, .F.)|}"
+		]
+	},
+	"MsExecAuto (rotina automática)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"execauto",
+			"msexecauto",
+			"rotinaautomatica"
+		],
+		"description": "Executa uma rotina padrão sem tela (3 = incluir, 4 = alterar, 5 = excluir). Erro em lMsErroAuto + MostraErro().",
+		"body": [
+			"Local aDados := {}",
+			"Private lMsErroAuto := .F.",
+			"",
+			"aAdd(aDados, {\"${1:B1_COD}\",  ${2:cCod},  Nil})",
+			"aAdd(aDados, {\"${3:B1_DESC}\", ${4:cDesc}, Nil})",
+			"",
+			"MSExecAuto({|x, y| ${5:MATA010}(x, y)}, aDados, ${6|3,4,5|})",
+			"",
+			"If lMsErroAuto",
+			"\tMostraErro()",
+			"EndIf"
+		]
+	},
+	"PREPARE ENVIRONMENT": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"prepare",
+			"environment",
+			"ambiente"
+		],
+		"description": "Abre empresa/filial em job ou teste sem login (precisa de #Include \"TbiConn.ch\").",
+		"body": [
+			"PREPARE ENVIRONMENT EMPRESA \"${1:99}\" FILIAL \"${2:01}\" MODULO \"${3:FAT}\"",
+			"\t$0",
+			"RESET ENVIRONMENT"
+		]
+	},
+	"MVC básico (FWMBrowse)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"mvc",
+			"fwmbrowse",
+			"modeldef"
+		],
+		"description": "Cadastro MVC de uma tabela: browse + MenuDef + ModelDef + ViewDef (precisa de #Include \"FWMVCDef.ch\").",
+		"body": [
+			"User Function ${1:ZZLMVC}()",
+			"\tLocal oBrowse := FWMBrowse():New()",
+			"\toBrowse:SetAlias(\"${2:ZZL}\")",
+			"\toBrowse:SetDescription(\"${3:Cadastro de ...}\")",
+			"\toBrowse:Activate()",
+			"Return",
+			"",
+			"Static Function MenuDef()",
+			"Return FWMVCMenu(\"${1:ZZLMVC}\")",
+			"",
+			"Static Function ModelDef()",
+			"\tLocal oModel  := MPFormModel():New(\"${1:ZZLMVC}M\")",
+			"\tLocal oStruct := FWFormStruct(1, \"${2:ZZL}\")",
+			"",
+			"\toModel:AddFields(\"${2:ZZL}MASTER\", , oStruct)",
+			"\toModel:SetPrimaryKey({\"${2:ZZL}_FILIAL\", \"${2:ZZL}_COD\"})",
+			"\toModel:SetDescription(\"${3:Cadastro de ...}\")",
+			"Return oModel",
+			"",
+			"Static Function ViewDef()",
+			"\tLocal oModel  := FWLoadModel(\"${1:ZZLMVC}\")",
+			"\tLocal oStruct := FWFormStruct(2, \"${2:ZZL}\")",
+			"\tLocal oView   := FWFormView():New()",
+			"",
+			"\toView:SetModel(oModel)",
+			"\toView:AddField(\"VIEW_${2:ZZL}\", oStruct, \"${2:ZZL}MASTER\")",
+			"\toView:CreateHorizontalBox(\"TELA\", 100)",
+			"\toView:SetOwnerView(\"VIEW_${2:ZZL}\", \"TELA\")",
+			"Return oView"
+		]
 	}
 }
