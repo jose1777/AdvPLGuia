@@ -1,21 +1,31 @@
 # Publica a extensão no Visual Studio Marketplace direto do GitHub,
 # sem token: usa o "Trusted Publishing" (OIDC) do Marketplace.
 #
-# Como usar:
-#   1. Aumente a "version" no package.json (ex.: 1.0.0 -> 1.0.1 para correção, 1.1.0 para novidade) e anote no CHANGELOG.md.
-#   2. Envie para o GitHub (git add / commit / push).
-#   3. No GitHub: aba Actions -> "Publicar no Marketplace" -> Run workflow.
-#      Ou crie uma Release (aba Releases -> Draft a new release).
+# Automático: todo push na main que altera o package.json dispara este workflow.
+#   - Versão nova (ex.: 1.0.0 -> 1.0.1)  -> publica na loja.
+#   - Mesma versão que já está na loja   -> não faz nada (--skip-duplicate), sem erro.
+#   - Push que não mexe no package.json  -> nem roda.
+#
+# Como lançar uma versão nova:
+#   1. Aumente a "version" no package.json (1.0.1 para correção, 1.1.0 para novidade) e anote no CHANGELOG.md.
+#   2. git add . / git commit / git push
+#
+# Também dá para rodar à mão: aba Actions -> "Publicar no Marketplace" -> Run workflow.
 name: Publicar no Marketplace
 
 on:
+  push:
+    branches: [main]
+    paths: [package.json]
   workflow_dispatch:
-  release:
-    types: [published]
 
 permissions:
   contents: read
   id-token: write   # necessário para o Marketplace confiar neste workflow
+
+concurrency:
+  group: publicar-marketplace
+  cancel-in-progress: false
 
 jobs:
   publicar:
@@ -25,5 +35,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Publicar
-        run: npx --yes @vscode/vsce publish --oidc
+      - name: Publicar (pula se a versão já estiver na loja)
+        run: npx --yes @vscode/vsce publish --oidc --skip-duplicate

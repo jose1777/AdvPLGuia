@@ -154,7 +154,8 @@ advpl-guia-basico/
 ├── formatador.js                 regras de indentação
 ├── mascara.js                    esconde strings e comentários antes de indentar e de arrumar maiúsculas
 ├── snippets/advpl.code-snippets  91 snippets (PRW, if, for, reclockinc...)
-└── media/                        ícone da extensão e da barra lateral
+├── media/                        ícone da extensão e da barra lateral
+└── .github/workflows/publicar.yml publica na loja sozinho quando a versão do package.json muda
 ```
 
 ### `package.json`
