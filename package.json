@@ -3,8 +3,7 @@
   "displayName": "ADVPL Guia Básico (Beta 1)",
   "description": "Beta 1 — versão básica do ADVPL Guia: indentar o fonte, pesquisar uma função no TDN e o snippet PRW com o arquivo básico.",
   "version": "0.1.0",
-  "publisher": "estudo-advpl",
-  "private": true,
+  "publisher": "jose1777",
   "license": "SEE LICENSE IN LICENSE.md",
   "icon": "media/icone.png",
   "author": {
