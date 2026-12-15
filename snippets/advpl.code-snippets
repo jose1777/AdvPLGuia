@@ -1,0 +1,25 @@
+{
+	"Arquivo básico do fonte (.prw)": {
+		"scope": "advpl,tlpp",
+		"prefix": "PRW",
+		"description": "Arquivo básico do sistema: #Include + Protheus.doc + User Function + Return. O nome da função vem do nome do arquivo.",
+		"body": [
+			"#Include \"TOTVS.ch\"",
+			"",
+			"/*/{Protheus.doc} ${1:${TM_FILENAME_BASE}}",
+			"${2:Descricao da funcao}",
+			"@type User Function",
+			"@author ${3:Autor}",
+			"@since ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
+			"@version 1.0",
+			"@return Nil",
+			"/*/",
+			"User Function ${1:${TM_FILENAME_BASE}}()",
+			"\tLocal ${4:cVar} := ${5:\"\"}",
+			"",
+			"\t$0",
+			"",
+			"Return"
+		]
+	}
+}

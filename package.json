@@ -1,0 +1,99 @@
+{
+  "name": "advpl-guia-basico",
+  "displayName": "ADVPL Guia Básico (Beta 1)",
+  "description": "Beta 1 — versão básica do ADVPL Guia: indentar o fonte, pesquisar uma função no TDN e o snippet PRW com o arquivo básico.",
+  "version": "0.1.0",
+  "publisher": "estudo-advpl",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "icon": "media/icone.png",
+  "author": {
+    "name": "José Luiz de Sá Neto"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jose1777/AdvPLGuia.git"
+  },
+  "homepage": "https://github.com/jose1777/AdvPLGuia#readme",
+  "bugs": {
+    "url": "https://github.com/jose1777/AdvPLGuia/issues"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Snippets"
+  ],
+  "keywords": [
+    "advpl",
+    "tlpp",
+    "protheus",
+    "totvs",
+    "tdn"
+  ],
+  "activationEvents": [
+    "onLanguage:advpl",
+    "onLanguage:tlpp"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "advpl",
+        "aliases": [
+          "ADVPL",
+          "advpl"
+        ],
+        "extensions": [
+          ".prw",
+          ".prx",
+          ".prg",
+          ".tlpp"
+        ]
+      }
+    ],
+    "snippets": [
+      {
+        "language": "advpl",
+        "path": "./snippets/advpl.code-snippets"
+      },
+      {
+        "language": "tlpp",
+        "path": "./snippets/advpl.code-snippets"
+      }
+    ],
+    "commands": [
+      {
+        "command": "advplGuiaBasico.indentar",
+        "title": "Indentar o fonte",
+        "category": "ADVPL Guia Básico",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "advplGuiaBasico.buscarTDN",
+        "title": "Pesquisar função no TDN",
+        "category": "ADVPL Guia Básico",
+        "icon": "$(search)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "advplGuiaBasico",
+          "title": "ADVPL Guia Básico (Beta 1)",
+          "icon": "media/barra.svg"
+        }
+      ]
+    },
+    "views": {
+      "advplGuiaBasico": [
+        {
+          "id": "advplGuiaBasico.menu",
+          "name": "Menu"
+        }
+      ]
+    }
+  }
+}
