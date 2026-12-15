@@ -4,7 +4,17 @@
 
 <h1 align="center">ADVPL Guia Básico — Beta 1</h1>
 
-<p align="center"><a href="LICENSE.md"><img src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Strict%201.0.0-red.svg" alt="Licença PolyForm Strict 1.0.0"></a></p>
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-instalar-007ACC.svg" alt="Instalar pelo VS Code Marketplace"></a>
+  <a href="https://github.com/jose1777/AdvPLGuia"><img src="https://img.shields.io/badge/GitHub-c%C3%B3digo--fonte-181717.svg" alt="Código-fonte no GitHub"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/licen%C3%A7a-PolyForm%20Strict%201.0.0-red.svg" alt="Licença PolyForm Strict 1.0.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico"><b>Instalar pelo Marketplace</b></a> ·
+  <a href="https://github.com/jose1777/AdvPLGuia"><b>Código-fonte no GitHub</b></a> ·
+  <a href="https://github.com/jose1777/AdvPLGuia/issues"><b>Reportar um problema</b></a>
+</p>
 
 <p align="center">
   Extensão para <b>VS Code</b> que ajuda quem escreve <b>ADVPL / TLPP</b> (Protheus) no dia a dia.<br>
@@ -146,6 +156,20 @@ Define o snippet `PRW`. Usa variáveis do VS Code: `TM_FILENAME_BASE` para o nom
 
 ## Instalar
 
+### Pelo VS Code Marketplace (recomendado)
+1. No VS Code, abra **Extensões** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Busque **ADVPL Guia Básico**.
+3. Clique em **Instalar**. Como é uma versão Beta, ela aparece como **Pre-Release**.
+
+Ou abra direto a página da extensão: **[ADVPL Guia Básico no Marketplace](https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico)**.
+
+Pelo terminal:
+```bash
+code --install-extension jose1777.advpl-guia-basico --pre-release
+```
+
+### Gerar o pacote a partir do código-fonte
+
 > Este README explica como o código funciona para fins de estudo. Gerar o pacote para uso próprio e não comercial é permitido; distribuir o pacote ou versões alteradas, não.
 
 Precisa do [Node.js](https://nodejs.org) para gerar o pacote:
@@ -163,6 +187,9 @@ Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um po
 ## Autor
 
 **José Luiz de Sá Neto**: criou e mantém o ADVPL Guia e esta versão básica.
+
+- GitHub: [@jose1777](https://github.com/jose1777)
+- Marketplace: [publisher jose1777](https://marketplace.visualstudio.com/publishers/jose1777)
 
 ## Aviso de responsabilidade
 

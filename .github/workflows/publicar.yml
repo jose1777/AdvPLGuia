@@ -1,0 +1,29 @@
+# Publica a extensão no Visual Studio Marketplace direto do GitHub,
+# sem token: usa o "Trusted Publishing" (OIDC) do Marketplace.
+#
+# Como usar:
+#   1. Aumente a "version" no package.json (ex.: 0.1.0 -> 0.2.0) e anote no CHANGELOG.md.
+#   2. Envie para o GitHub (git add / commit / push).
+#   3. No GitHub: aba Actions -> "Publicar no Marketplace" -> Run workflow.
+#      Ou crie uma Release (aba Releases -> Draft a new release).
+name: Publicar no Marketplace
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write   # necessário para o Marketplace confiar neste workflow
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar como pré-lançamento (Beta)
+        run: npx --yes @vscode/vsce publish --oidc --pre-release
