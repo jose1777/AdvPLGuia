@@ -1154,7 +1154,7 @@
 			"msexecauto",
 			"rotinaautomatica"
 		],
-		"description": "Executa uma rotina padrão sem tela (3 = incluir, 4 = alterar, 5 = excluir). Erro em lMsErroAuto + MostraErro().",
+		"description": "Executa uma rotina padrão sem tela (3 = incluir, 4 = alterar, 5 = excluir). Erro em lMsErroAuto: MostraErro() na tela ou GetAutoGRLog() em Job.",
 		"body": [
 			"Local aDados := {}",
 			"Private lMsErroAuto := .F.",
@@ -1165,7 +1165,9 @@
 			"MSExecAuto({|x, y| ${5:MATA010}(x, y)}, aDados, ${6|3,4,5|})",
 			"",
 			"If lMsErroAuto",
-			"\tMostraErro()",
+			"\tMostraErro()   // sem tela (Job): aLog := GetAutoGRLog()",
+			"Else",
+			"\t${7:FWAlertSuccess(\"Gravado com sucesso!\", \"MsExecAuto\")}",
 			"EndIf"
 		]
 	},
@@ -1187,7 +1189,6 @@
 		"scope": "advpl,tlpp",
 		"prefix": [
 			"mvc",
-			"fwmbrowse",
 			"modeldef"
 		],
 		"description": "Cadastro MVC de uma tabela: browse + MenuDef + ModelDef + ViewDef (precisa de #Include \"FWMVCDef.ch\").",
@@ -1221,6 +1222,211 @@
 			"\toView:CreateHorizontalBox(\"TELA\", 100)",
 			"\toView:SetOwnerView(\"VIEW_${2:ZZL}\", \"TELA\")",
 			"Return oView"
+		]
+	},
+	"FWMBrowse com legenda e filtros": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"fwmbrowse",
+			"browse",
+			"addlegend"
+		],
+		"description": "Browse padrão do MVC (classe FWMBrowse) com legendas coloridas, filtro fixo e filtros que o usuário escolhe.",
+		"body": [
+			"User Function ${1:MyBrw}()",
+			"\tLocal oBrowse := FWMBrowse():New()",
+			"",
+			"\toBrowse:SetAlias(\"${2:SA1}\")",
+			"\toBrowse:SetDescription(\"${3:Cadastro de Clientes}\")",
+			"",
+			"\t// legenda: condição (texto), cor e descrição",
+			"\toBrowse:AddLegend(\"${4:A1_MSBLQL == '1'}\", \"BR_VERMELHO\", \"${5:Bloqueado}\")",
+			"\toBrowse:AddLegend(\"${6:A1_MSBLQL <> '1'}\", \"BR_VERDE\", \"${7:Ativo}\")",
+			"",
+			"\t// filtro fixo: o usuário não consegue tirar",
+			"\toBrowse:SetFilterDefault(\"${8:A1_EST == 'SP'}\")",
+			"\t// filtro que o usuário escolhe na lista do topo",
+			"\toBrowse:AddFilter(\"${9:Pessoa Física}\", \"${10:A1_PESSOA == 'F'}\")",
+			"",
+			"\toBrowse:Activate()",
+			"Return"
+		]
+	},
+	"Query com TcGenQry + dbUseArea": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"tcgenqry",
+			"dbusearea",
+			"querysql"
+		],
+		"description": "Consulta SQL no padrão da apostila ADVPL II: GetNextAlias, RetSqlName, ChangeQuery, dbUseArea com TcGenQry (só leitura) e DbCloseArea no fim.",
+		"body": [
+			"Local cQuery := \"\"",
+			"Local cAlias := GetNextAlias()",
+			"",
+			"cQuery := \"SELECT ${1:E2_NUM, E2_VALOR, E2_VENCTO} \"",
+			"cQuery += \"FROM \" + RetSqlName(\"${2:SE2}\") + \" ${2:SE2} \"",
+			"cQuery += \"WHERE ${2:SE2}.D_E_L_E_T_ = ' ' \"",
+			"cQuery += \"AND ${3:E2_FILIAL} = '\" + xFilial(\"${2:SE2}\") + \"' \"",
+			"cQuery := ChangeQuery(cQuery)",
+			"",
+			"// nova área, driver SQL, compartilhada, somente leitura",
+			"dbUseArea(.T., \"TOPCONN\", TcGenQry(, , cQuery), cAlias, .F., .T.)",
+			"// datas chegam como texto: converta antes de usar",
+			"TcSetField(cAlias, \"${4:E2_VENCTO}\", \"D\", 8, 0)",
+			"",
+			"While !(cAlias)->(Eof())",
+			"\t$0",
+			"\t(cAlias)->(DbSkip())",
+			"EndDo",
+			"(cAlias)->(DbCloseArea())"
+		]
+	},
+	"Tabela temporária (FWTemporaryTable)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"tmptable",
+			"fwtemporarytable",
+			"temporaria"
+		],
+		"description": "Tabela temporária no banco: SetFields, AddIndex, Create, grava com RecLock e apaga com Delete no fim.",
+		"body": [
+			"Local oTemp   := Nil",
+			"Local cAlias  := GetNextAlias()",
+			"Local aCampos := {}",
+			"",
+			"// estrutura: {Nome, Tipo, Tamanho, Decimais}",
+			"aAdd(aCampos, {\"${1:CODIGO}\", \"C\", ${2:6}, 0})",
+			"aAdd(aCampos, {\"${3:VALOR}\", \"N\", ${4:14}, 2})",
+			"",
+			"oTemp := FWTemporaryTable():New(cAlias)",
+			"oTemp:SetFields(aCampos)",
+			"oTemp:AddIndex(\"01\", {\"${1:CODIGO}\"})",
+			"oTemp:Create()",
+			"",
+			"// grava como numa tabela normal",
+			"RecLock(cAlias, .T.)",
+			"(cAlias)->${1:CODIGO} := ${5:\"000001\"}",
+			"(cAlias)->${3:VALOR} := ${6:0}",
+			"(cAlias)->(MsUnlock())",
+			"",
+			"$0",
+			"",
+			"// apaga a tabela do banco e fecha o alias",
+			"oTemp:Delete()"
+		]
+	},
+	"Ponto de entrada MVC": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"pemvc",
+			"pontodeentradamvc",
+			"paramixb"
+		],
+		"description": "Ponto de entrada de rotina MVC: User Function com o nome do ID do Model (MPFormModel():New(\"ID\")). O momento chega em PARAMIXB[2].",
+		"body": [
+			"/*/{Protheus.doc} ${1:MVC001M}",
+			"Ponto de entrada MVC. O nome é o ID do Model: MPFormModel():New(\"${1:MVC001M}\")",
+			"@type User Function",
+			"@author ${2:Autor}",
+			"@since ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR}",
+			"@version 1.0",
+			"@return xRet, .T./.F. nos momentos de validação; array no BUTTONBAR",
+			"/*/",
+			"User Function ${1:MVC001M}()",
+			"\tLocal aParam   := PARAMIXB",
+			"\tLocal xRet     := .T.",
+			"\tLocal oObj     := Nil",
+			"\tLocal cIdPonto := \"\"",
+			"\tLocal cIdModel := \"\"",
+			"",
+			"\tIf aParam <> Nil",
+			"\t\toObj     := aParam[1]   // objeto do Model ou do formulário",
+			"\t\tcIdPonto := aParam[2]   // em que momento o PE foi chamado",
+			"\t\tcIdModel := aParam[3]   // ID do formulário",
+			"",
+			"\t\tDo Case",
+			"\t\t\tCase cIdPonto == \"MODELPOS\"          // validação total, antes de gravar",
+			"\t\t\t\t${3:xRet := .T.}",
+			"\t\t\tCase cIdPonto == \"FORMLINEPOS\"       // validação da linha do grid",
+			"\t\t\t\txRet := .T.",
+			"\t\t\tCase cIdPonto == \"MODELCOMMITTTS\"    // depois de gravar, dentro da transação",
+			"\t\t\t\txRet := Nil",
+			"\t\t\tCase cIdPonto == \"MODELCOMMITNTTS\"   // depois de gravar, fora da transação",
+			"\t\t\t\txRet := Nil",
+			"\t\t\tCase cIdPonto == \"BUTTONBAR\"         // botões extras: {Título, Imagem, Bloco, Dica}",
+			"\t\t\t\txRet := {}",
+			"\t\tEndCase",
+			"\tEndIf",
+			"Return xRet"
+		]
+	},
+	"Exportar para o Excel (DlgToExcel)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"dlgtoexcel",
+			"excel",
+			"exportarexcel"
+		],
+		"description": "Monta cabeçalho e linhas a partir de uma tabela e abre no Excel com DlgToExcel. CHR(160) antes do texto mantém os zeros à esquerda.",
+		"body": [
+			"User Function ${1:ExpExcel}()",
+			"\tLocal aCab   := {}",
+			"\tLocal aItens := {}",
+			"",
+			"\t// cabeçalho: {Campo, Tipo, Tamanho, Decimais}",
+			"\taAdd(aCab, {\"${2:A1_COD}\", \"C\", ${3:6}, 0})",
+			"\taAdd(aCab, {\"${4:A1_NOME}\", \"C\", ${5:40}, 0})",
+			"",
+			"\tMsgRun(\"Aguarde...\", \"Selecionando registros\", {|| CarregaItens(aCab, @aItens)})",
+			"",
+			"\tIf Len(aItens) > 0",
+			"\t\tDlgToExcel({{\"GETDADOS\", \"${6:Título da planilha}\", aCab, aItens}})",
+			"\tElse",
+			"\t\tFWAlertWarning(\"Nenhum registro encontrado.\", \"Exportar\")",
+			"\tEndIf",
+			"Return",
+			"",
+			"Static Function CarregaItens(aCab, aItens)",
+			"\tLocal aLinha := {}",
+			"\tLocal nX     := 0",
+			"",
+			"\tDbSelectArea(\"${7:SA1}\")",
+			"\t${7:SA1}->(DbSetOrder(1))",
+			"\t${7:SA1}->(DbGoTop())",
+			"\tWhile !${7:SA1}->(Eof())",
+			"\t\taLinha := Array(Len(aCab))",
+			"\t\tFor nX := 1 To Len(aCab)",
+			"\t\t\tIf aCab[nX][2] == \"C\"",
+			"\t\t\t\t// CHR(160): o Excel não apaga os zeros à esquerda (\"000123\")",
+			"\t\t\t\taLinha[nX] := Chr(160) + ${7:SA1}->&(aCab[nX][1])",
+			"\t\t\tElse",
+			"\t\t\t\taLinha[nX] := ${7:SA1}->&(aCab[nX][1])",
+			"\t\t\tEndIf",
+			"\t\tNext nX",
+			"\t\taAdd(aItens, aLinha)",
+			"\t\t${7:SA1}->(DbSkip())",
+			"\tEndDo",
+			"Return"
+		]
+	},
+	"Exportar tabela para arquivo (COPY TO)": {
+		"scope": "advpl,tlpp",
+		"prefix": [
+			"copyto",
+			"exportartxt",
+			"exportarcsv"
+		],
+		"description": "COPY TO grava a tabela aberta num arquivo texto, respeitando o filtro e a ordem ativos. DELIMITED = separado por vírgula; SDF = tamanho fixo.",
+		"body": [
+			"// o caminho é no servidor (a partir da pasta Protheus_Data)",
+			"Local cArquivo := \"\\\\spool\\\\${1:clientes}.${2|csv,txt|}\"",
+			"",
+			"DbSelectArea(\"${3:SA1}\")",
+			"${3:SA1}->(DbSetOrder(1))",
+			"${3:SA1}->(DbGoTop())",
+			"COPY TO (cArquivo) FIELDS ${4:A1_COD, A1_NOME} ${5|DELIMITED,SDF|}",
+			"FWAlertInfo(\"Arquivo gerado em \" + cArquivo, \"Exportação\")"
 		]
 	}
 }

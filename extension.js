@@ -1,5 +1,5 @@
 'use strict';
-// ADVPL Guia Básico — versão 1.0.0
+// ADVPL Guia Básico — versão 1.1.0
 // Autor: José Luiz de Sá Neto
 // Menu lateral com três ações:
 //   1. Indentar o fonte          (formatador.js)

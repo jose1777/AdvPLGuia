@@ -1,8 +1,8 @@
 {
   "name": "advpl-guia-basico",
   "displayName": "ADVPL Guia Básico",
-  "description": "Indentar o fonte, arrumar maiúsculas, pesquisar função no TDN (com autocomplete e no clique direito) e 91 snippets de ADVPL (PRW, If, For, RecLock, BeginSQL...).",
-  "version": "1.0.0",
+  "description": "Indentar o fonte, arrumar maiúsculas, pesquisar função no TDN (com autocomplete e no clique direito) e 97 snippets de ADVPL (PRW, If, For, RecLock, BeginSQL, FWMBrowse, MVC, tabela temporária...).",
+  "version": "1.1.0",
   "publisher": "jose1777",
   "license": "SEE LICENSE IN LICENSE.md",
   "icon": "media/icone.png",
