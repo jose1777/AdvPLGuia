@@ -33,7 +33,7 @@ O **ADVPL Guia Básico** é a versão enxuta do *ADVPL Guia*, criado por **José
 2. **Arrumar maiúsculas:** deixa palavras-chave e funções no padrão (`if` → `If`, `endif` → `EndIf`, `msginfo(` → `MsgInfo(`).
 3. **Pesquisar função no TDN:** lista com autocomplete das funções nativas; abre a documentação oficial da TOTVS.
 4. **Clique direito → Pesquisar no TDN:** pesquisa direto a palavra selecionada no código.
-5. **91 snippets:** o `PRW` com o arquivo básico de um fonte novo e atalhos para `If`, `For`, `While`, `RecLock`, `BeginSQL`, telas e mais.
+5. **97 snippets:** o `PRW` com o arquivo básico de um fonte novo e atalhos para `If`, `For`, `While`, `RecLock`, `BeginSQL`, telas e mais.
 
 ## Como usar
 
@@ -78,13 +78,13 @@ Clique em **Arrumar maiúsculas** no menu lateral. Ele deixa no padrão:
 | `local`, `static`, `user function` | `Local`, `Static`, `User Function` |
 | `.t.`, `.f.`, `.and.`, `.or.` | `.T.`, `.F.`, `.And.`, `.Or.` |
 | `#include`, `#define` | `#Include`, `#Define` |
-| `msginfo(`, `ALLTRIM(`, `cvaltochar(` | `MsgInfo(`, `AllTrim(`, `cValToChar(` (174 funções nativas) |
+| `msginfo(`, `ALLTRIM(`, `cvaltochar(` | `MsgInfo(`, `AllTrim(`, `cValToChar(` (190 funções nativas) |
 
 Não mexe em textos entre aspas, comentários, no SQL do `BeginSQL`, em campos de tabela (`SA1->A1_NOME`) nem em métodos (`oObj:Metodo()`). Um `Cmd+Z` desfaz tudo.
 
 ### 3. Pesquisar função no TDN
 
-**Pelo menu lateral:** clique em **Pesquisar função no TDN**. Abre uma lista com autocomplete das 174 funções nativas mais usadas, cada uma com a chamada e o que faz:
+**Pelo menu lateral:** clique em **Pesquisar função no TDN**. Abre uma lista com autocomplete das 190 funções nativas mais usadas, cada uma com a chamada e o que faz:
 
 ```
 AllTrim     AllTrim(cTexto)
@@ -121,7 +121,7 @@ Return
 
 O nome da função vem do nome do arquivo. Use `Tab` para pular entre os campos: nome, descrição, autor e variável.
 
-#### Os outros 90
+#### Os outros 96
 Digite o atalho e aperte `Tab`. Os principais:
 
 | Grupo | Atalhos |
@@ -130,14 +130,15 @@ Digite o atalho e aperte `Tab`. Os principais:
 | Decisão | `if`, `ifelse`, `ifelseif`, `docase`, `iif` |
 | Laços | `for`, `forstep`, `forarr`, `while`, `dowhile`, `exit`, `loop` |
 | Tabelas | `dbseek`, `whileeof`, `posicione`, `reclockinc`, `reclockalt`, `reclockdel`, `getarea`, `transaction` |
-| SQL | `beginsql`, `query` |
+| SQL | `beginsql`, `query`, `tcgenqry`, `tmptable` |
 | Mensagens | `msginfo`, `msgyesno`, `fwalert`, `fwyesno`, `fwinput`, `conout`, `varinfo` |
 | Texto e números | `substr`, `alltrim`, `strtran`, `at`, `strtokarr`, `cvaltochar`, `val`, `strzero`, `transform`, `round` |
 | Arrays e JSON | `array`, `aadd`, `ascan`, `asort`, `json` |
 | Datas | `date`, `dtoc` |
-| Telas | `dialog`, `say`, `msget`, `button`, `combobox`, `checkbox`, `parambox`, `mbrowse`, `axcadastro`, `mvc` |
+| Telas | `dialog`, `say`, `msget`, `button`, `combobox`, `checkbox`, `parambox`, `mbrowse`, `axcadastro`, `fwmbrowse`, `mvc`, `pemvc` |
 | Sistema | `supergetmv`, `pergunte`, `getsxenum`, `existcpo`, `tamsx3`, `execauto`, `rpcsetenv`, `prepare` |
 | Erros e arquivos | `errorblock`, `trytlpp`, `fcreate`, `ftfuse`, `file` |
+| Exportação | `dlgtoexcel`, `copyto` |
 
 Comece a digitar e o VS Code mostra a lista com a explicação de cada um.
 
@@ -150,10 +151,10 @@ advpl-guia-basico/
 ├── package.json                  manifesto: linguagem, comandos, menu lateral e snippets
 ├── extension.js                  ponto de entrada: registra os comandos, o menu e o formatador
 ├── maiusculas.js                 regras do Arrumar maiúsculas
-├── funcoes.json                  174 funções nativas: nome, chamada e o que faz (lista do TDN e Arrumar maiúsculas)
+├── funcoes.json                  190 funções nativas: nome, chamada e o que faz (lista do TDN e Arrumar maiúsculas)
 ├── formatador.js                 regras de indentação
 ├── mascara.js                    esconde strings e comentários antes de indentar e de arrumar maiúsculas
-├── snippets/advpl.code-snippets  91 snippets (PRW, if, for, reclockinc...)
+├── snippets/advpl.code-snippets  97 snippets (PRW, if, for, reclockinc...)
 ├── media/                        ícone da extensão e da barra lateral
 └── .github/workflows/publicar.yml publica na loja sozinho quando a versão do package.json muda
 ```
@@ -215,7 +216,7 @@ Antes de indentar ou arrumar maiúsculas, a extensão precisa saber o que é có
 O tamanho do texto não muda, então as posições continuam as mesmas do fonte original.
 
 ### `snippets/advpl.code-snippets`
-Arquivo JSON com os 91 snippets: cada um tem o atalho (`prefix`), o texto que entra (`body`) e a explicação (`description`). O `PRW` usa variáveis do VS Code: `TM_FILENAME_BASE` para o nome do arquivo e `CURRENT_DATE`, `CURRENT_MONTH` e `CURRENT_YEAR` para a data do `@since`.
+Arquivo JSON com os 97 snippets: cada um tem o atalho (`prefix`), o texto que entra (`body`) e a explicação (`description`). O `PRW` usa variáveis do VS Code: `TM_FILENAME_BASE` para o nome do arquivo e `CURRENT_DATE`, `CURRENT_MONTH` e `CURRENT_YEAR` para a data do `@since`.
 
 ## Instalar
 
@@ -241,7 +242,7 @@ Precisa do [Node.js](https://nodejs.org) para gerar o pacote:
 npx @vscode/vsce package
 ```
 
-Isso cria o `advpl-guia-basico-1.0.0.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
+Isso cria o `advpl-guia-basico-1.1.0.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
 
 Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um pode atrapalhar o outro.
 
