@@ -37,3 +37,7 @@ jobs:
           node-version: 22
       - name: Publicar (pula se a versão já estiver na loja)
         run: npx --yes @vscode/vsce publish --oidc --skip-duplicate
+      # Open VSX (VSCodium, Cursor, Windsurf...): precisa do secret OVSX_PAT
+      # em Settings -> Secrets and variables -> Actions.
+      - name: Publicar no Open VSX (pula se a versão já estiver lá)
+        run: npx --yes ovsx publish --skip-duplicate -p "${{ secrets.OVSX_PAT }}"
