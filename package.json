@@ -1,8 +1,8 @@
 {
   "name": "advpl-guia-basico",
-  "displayName": "ADVPL Guia Básico",
+  "displayName": "ADVPL Guia",
   "description": "Indentar o fonte, arrumar maiúsculas, pesquisar função no TDN (com autocomplete e no clique direito) e 97 snippets de ADVPL (PRW, If, For, RecLock, BeginSQL, FWMBrowse, MVC, tabela temporária...).",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "jose1777",
   "license": "SEE LICENSE IN LICENSE.md",
   "icon": "media/icone.png",
@@ -67,25 +67,25 @@
       {
         "command": "advplGuiaBasico.indentar",
         "title": "Indentar o fonte",
-        "category": "ADVPL Guia Básico",
+        "category": "ADVPL Guia",
         "icon": "$(list-tree)"
       },
       {
         "command": "advplGuiaBasico.maiusculas",
         "title": "Arrumar maiúsculas",
-        "category": "ADVPL Guia Básico",
+        "category": "ADVPL Guia",
         "icon": "$(case-sensitive)"
       },
       {
         "command": "advplGuiaBasico.buscarTDN",
         "title": "Pesquisar função no TDN",
-        "category": "ADVPL Guia Básico",
+        "category": "ADVPL Guia",
         "icon": "$(search)"
       },
       {
         "command": "advplGuiaBasico.buscarTDNSelecao",
         "title": "Pesquisar no TDN",
-        "category": "ADVPL Guia Básico",
+        "category": "ADVPL Guia",
         "icon": "$(search)"
       }
     ],
@@ -108,7 +108,7 @@
       "activitybar": [
         {
           "id": "advplGuiaBasico",
-          "title": "ADVPL Guia Básico",
+          "title": "ADVPL Guia",
           "icon": "media/barra.svg"
         }
       ]
