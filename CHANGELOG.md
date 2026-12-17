@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 1.1.2
+Palavras-chave novas para a extensão ser encontrada mais fácil na busca (snippets, formatador, indentação, MVC, ExecAuto, Microsiga...). Nada muda no funcionamento.
+
 ## 1.1.1
 Nome da extensão muda de **ADVPL Guia Básico** para **ADVPL Guia**. Nada muda no funcionamento; quem já instalou continua com a mesma extensão e recebe a atualização normalmente.
 
