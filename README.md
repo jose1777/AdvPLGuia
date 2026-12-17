@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="media/icone.png" alt="ADVPL Guia Básico" width="120">
+  <img src="media/icone.png" alt="ADVPL Guia" width="120">
 </p>
 
-<h1 align="center">ADVPL Guia Básico</h1>
+<h1 align="center">ADVPL Guia</h1>
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-instalar-007ACC.svg" alt="Instalar pelo VS Code Marketplace"></a>
@@ -27,7 +27,7 @@
 
 ## Sobre
 
-O **ADVPL Guia Básico** é a versão enxuta do *ADVPL Guia*, criado por **José Luiz de Sá Neto** enquanto estudava ADVPL. A ideia é ter no VS Code só o essencial:
+O **ADVPL Guia** é uma extensão criada por **José Luiz de Sá Neto** enquanto estudava ADVPL. A ideia é ter no VS Code só o essencial:
 
 1. **Indentar o fonte:** arruma o recuo de `If`, `While`, `For`, `Do Case`, `Begin Sequence` e outros blocos.
 2. **Arrumar maiúsculas:** deixa palavras-chave e funções no padrão (`if` → `If`, `endif` → `EndIf`, `msginfo(` → `MsgInfo(`).
@@ -38,7 +38,7 @@ O **ADVPL Guia Básico** é a versão enxuta do *ADVPL Guia*, criado por **José
 ## Como usar
 
 ### 1. Indentar o fonte
-Clique no ícone do **ADVPL Guia Básico** na barra da esquerda e escolha **Indentar o fonte**.
+Clique no ícone do **ADVPL Guia** na barra da esquerda e escolha **Indentar o fonte**.
 Também funciona com `Shift+Alt+F` (Mac: `Shift+Option+F`). Para indentar só um trecho, selecione-o e use *Formatar seleção*.
 
 **Antes:**
@@ -142,7 +142,7 @@ Digite o atalho e aperte `Tab`. Os principais:
 
 Comece a digitar e o VS Code mostra a lista com a explicação de cada um.
 
-As três ações também ficam na paleta de comandos (`Ctrl+Shift+P` / `Cmd+Shift+P`), em **ADVPL Guia Básico**.
+As três ações também ficam na paleta de comandos (`Ctrl+Shift+P` / `Cmd+Shift+P`), em **ADVPL Guia**.
 
 ## Como o código funciona
 
@@ -222,10 +222,10 @@ Arquivo JSON com os 97 snippets: cada um tem o atalho (`prefix`), o texto que en
 
 ### Pelo VS Code Marketplace (recomendado)
 1. No VS Code, abra **Extensões** (`Ctrl+Shift+X` / `Cmd+Shift+X`).
-2. Busque **ADVPL Guia Básico**.
+2. Busque **ADVPL Guia**.
 3. Clique em **Instalar**.
 
-Ou abra direto a página da extensão: **[ADVPL Guia Básico no Marketplace](https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico)**.
+Ou abra direto a página da extensão: **[ADVPL Guia no Marketplace](https://marketplace.visualstudio.com/items?itemName=jose1777.advpl-guia-basico)**.
 
 Pelo terminal:
 ```bash
@@ -242,7 +242,7 @@ Precisa do [Node.js](https://nodejs.org) para gerar o pacote:
 npx @vscode/vsce package
 ```
 
-Isso cria o `advpl-guia-basico-1.1.0.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
+Isso cria o `advpl-guia-basico-1.1.1.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
 
 Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um pode atrapalhar o outro.
 
@@ -255,7 +255,7 @@ Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um po
 
 ## Aviso de responsabilidade
 
-Esta extensão é um projeto pessoal, gratuito e sem fins comerciais. Ao instalar ou usar o **ADVPL Guia Básico**, você concorda que:
+Esta extensão é um projeto pessoal, gratuito e sem fins comerciais. Ao instalar ou usar o **ADVPL Guia**, você concorda que:
 
 1. **O software é fornecido "como está"** (*as is*), sem garantia de qualquer tipo, expressa ou implícita, inclusive de funcionamento, de ausência de erros ou de adequação a uma finalidade específica.
 2. **O uso é por sua conta e risco.** Você é o único responsável pelos fontes em que usar a extensão e pelo que fizer com eles.

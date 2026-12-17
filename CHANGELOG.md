@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 1.1.1
+Nome da extensão muda de **ADVPL Guia Básico** para **ADVPL Guia**. Nada muda no funcionamento; quem já instalou continua com a mesma extensão e recebe a atualização normalmente.
+
 ## 1.1.0
 Conteúdo do curso **ADVPL II**:
 - **6 snippets novos**:

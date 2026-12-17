@@ -1,5 +1,5 @@
 'use strict';
-// Autor: José Luiz de Sá Neto — ADVPL Guia Básico
+// Autor: José Luiz de Sá Neto — ADVPL Guia
 // Formatador: refaz a indentação de um fonte ADVPL/TLPP.
 //   - corpo da função 1 nível para dentro; Return final na coluna 0 (estilo da apostila)
 //   - If/ElseIf/Else/EndIf, While/EndDo, For/Next, Do Case/Case/OtherWise/EndCase,

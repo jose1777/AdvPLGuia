@@ -1,5 +1,5 @@
 'use strict';
-// Autor: José Luiz de Sá Neto — ADVPL Guia Básico
+// Autor: José Luiz de Sá Neto — ADVPL Guia
 // Arrumar maiúsculas: deixa palavras-chave, operadores, diretivas e funções conhecidas no padrão.
 //   if / ENDIF / return      -> If / EndIf / Return
 //   .t. / .and.              -> .T. / .And.
