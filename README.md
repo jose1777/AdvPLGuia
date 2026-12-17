@@ -242,7 +242,7 @@ Precisa do [Node.js](https://nodejs.org) para gerar o pacote:
 npx @vscode/vsce package
 ```
 
-Isso cria o `advpl-guia-basico-1.1.1.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
+Isso cria o `advpl-guia-basico-1.1.2.vsix`. No VS Code: **Extensões** → `...` → **Instalar do VSIX…**.
 
 Não instale junto com o *ADVPL Guia* completo: os dois indentam o fonte e um pode atrapalhar o outro.
 
